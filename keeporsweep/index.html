@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep or Sweep</title>
+<meta name="description" content="Keep or Sweep — an on-device photo cleaner for Android and iOS. Find duplicates, similar shots and low-quality photos, and reclaim space.">
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --text: #16181d;
+    --muted: #5b6270; --border: #e3e6ea; --accent: #1f6feb; --good: #1a7f4b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --surface: #171a20; --text: #e8eaed;
+      --muted: #9aa1ad; --border: #262a32; --accent: #6aa6ff; --good: #4ec27f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 20px 80px;
+    background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 680px; margin: 0 auto; }
+  header { padding: 64px 0 8px; }
+  h1 { font-size: 2.2rem; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .lede { font-size: 1.1rem; color: var(--muted); margin: 0; }
+  h2 {
+    font-size: 1.1rem; margin: 44px 0 14px; padding-top: 26px;
+    border-top: 1px solid var(--border); letter-spacing: -0.01em;
+  }
+  .features { display: grid; gap: 12px; padding: 0; margin: 20px 0 0; list-style: none; }
+  .features li {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px;
+  }
+  .features strong { display: block; margin-bottom: 4px; }
+  .features span { color: var(--muted); font-size: 0.95rem; }
+  .callout {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--good); border-radius: 10px;
+    padding: 18px 20px; margin: 28px 0;
+  }
+  .callout p { margin: 0; }
+  a { color: var(--accent); }
+  ul.plain { padding-left: 22px; }
+  ul.plain li { margin: 8px 0; }
+  footer {
+    margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.88rem;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Keep or Sweep</h1>
+  <p class="lede">Your camera roll, down to the photos worth keeping.</p>
+</header>
+
+<div class="callout">
+  <p>Everything happens on your phone. No account, no upload, no cloud, no ads,
+  no tracking &mdash; your photos never leave the device.</p>
+</div>
+
+<h2>What it does</h2>
+<ul class="features">
+  <li>
+    <strong>Exact duplicates</strong>
+    <span>Finds files saved more than once and keeps a single copy of each.</span>
+  </li>
+  <li>
+    <strong>Similar shots</strong>
+    <span>Groups burst photos of the same moment so you can keep the one you
+    actually want.</span>
+  </li>
+  <li>
+    <strong>Low quality</strong>
+    <span>Points out blurry, blank and too-dark shots by measuring the pixels
+    &mdash; suggestions only, never automatic.</span>
+  </li>
+  <li>
+    <strong>A daily habit</strong>
+    <span>Sort the day's photos in a minute, keep a streak going, and stop the
+    backlog from building up again.</span>
+  </li>
+</ul>
+
+<h2>Nothing gets deleted behind your back</h2>
+<p>The app suggests; you decide. Nothing is ever pre-selected for deletion, and
+every removal is confirmed through your phone's own delete dialog. A measurement
+that is <em>almost</em> right would be worse than none at all, so a photo is only
+ever called blurry when there is real detail in it to lose.</p>
+
+<h2>Privacy</h2>
+<p>No data is collected, transmitted or shared &mdash; there is no server to send
+it to. The full details, including every permission the app asks for and why, are
+in the <a href="/keeporsweep/privacy.html">privacy policy</a>.</p>
+
+<h2>Support</h2>
+<ul class="plain">
+  <li>Questions, bugs or feedback:
+      <a href="mailto:contact.keeporsweep@gmail.com">contact.keeporsweep@gmail.com</a></li>
+  <li><a href="/keeporsweep/privacy.html">Privacy policy</a></li>
+</ul>
+
+<footer>
+  Keep or Sweep &middot; by <a href="/">Daviti Gabashvili</a>
+</footer>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daviti Gabashvili</title>
+<meta name="description" content="Daviti Gabashvili — PHP/Laravel developer, building mobile apps.">
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --text: #16181d;
+    --muted: #5b6270; --border: #e3e6ea; --accent: #1f6feb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --surface: #171a20; --text: #e8eaed;
+      --muted: #9aa1ad; --border: #262a32; --accent: #6aa6ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0 20px 80px;
+    background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Helvetica, Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 640px; margin: 0 auto; }
+  header { padding: 72px 0 8px; }
+  h1 { font-size: 2.1rem; margin: 0 0 10px; letter-spacing: -0.02em; }
+  .lede { color: var(--muted); font-size: 1.05rem; margin: 0; }
+  h2 {
+    font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); margin: 48px 0 14px;
+  }
+  .card {
+    display: block; text-decoration: none; color: inherit;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 22px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .links { margin: 14px 0 0; padding: 0; list-style: none; font-size: 0.95rem; }
+  .links li { margin: 8px 0; }
+  a { color: var(--accent); }
+  footer {
+    margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.88rem;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Daviti Gabashvili</h1>
+  <p class="lede">Developer, based in Tbilisi, Georgia. Mostly PHP and Laravel on
+  the back end &mdash; and more recently, mobile.</p>
+</header>
+
+<h2>Apps</h2>
+<div class="card">
+  <h3>Keep or Sweep</h3>
+  <p>A photo cleaner for Android and iOS. Finds duplicates, near-identical
+  shots and low-quality photos, so you can clear space without going through
+  thousands of pictures by hand. Everything runs on your device.</p>
+  <ul class="links">
+    <li><a href="/keeporsweep/">About the app</a></li>
+    <li><a href="/keeporsweep/privacy.html">Privacy policy</a></li>
+  </ul>
+</div>
+
+<h2>Elsewhere</h2>
+<ul class="links">
+  <li><a href="https://github.com/davitgabo">github.com/davitgabo</a></li>
+  <li><a href="mailto:contact.keeporsweep@gmail.com">contact.keeporsweep@gmail.com</a></li>
+</ul>
+
+<footer>&copy; 2026 Daviti Gabashvili</footer>
+
+</main>
+</body>
+</html>
