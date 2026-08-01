@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  /* Exactly the Play Store feature graphic canvas. */
+  @page { size: 1024px 500px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 500px; overflow: hidden; }
+
+  body {
+    display: flex;
+    align-items: center;
+    /* The app's own background, so the listing and the app agree. */
+    background:
+      radial-gradient(900px 460px at 78% 50%, #1c2537 0%, rgba(28,37,55,0) 62%),
+      radial-gradient(620px 420px at 12% 22%, #16233d 0%, rgba(22,35,61,0) 60%),
+      #0E1116;
+    font-family: "Ubuntu", "Noto Sans", "DejaVu Sans", sans-serif;
+    color: #F5F7FA;
+    position: relative;
+  }
+
+  /* Key content sits inside the middle band, which is what survives when Play
+     crops this graphic for promotional placements. */
+  .copy {
+    width: 512px;
+    padding: 0 0 0 68px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .wordmark {
+    font-size: 62px;
+    font-weight: 700;
+    letter-spacing: -1.6px;
+    line-height: 1.04;
+  }
+  .wordmark .or {
+    color: #9AA4B2;
+    font-weight: 400;
+  }
+
+  .rule {
+    width: 68px;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #2ECC71 0%, #4F8CFF 100%);
+    margin: 22px 0 20px;
+  }
+
+  .tagline {
+    font-size: 23px;
+    line-height: 1.42;
+    color: #C7CEDA;
+    max-width: 430px;
+    font-weight: 400;
+  }
+
+  .chips {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .chip {
+    font-size: 15px;
+    font-weight: 500;
+    color: #9AA4B2;
+    border: 1px solid #2C3444;
+    background: rgba(26,31,43,0.7);
+    border-radius: 999px;
+    padding: 8px 15px;
+    white-space: nowrap;
+  }
+
+  /* ---- The visual: a contact sheet being sorted ---- */
+  .sheet {
+    position: absolute;
+    right: 52px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-6deg);
+    display: grid;
+    grid-template-columns: repeat(3, 116px);
+    grid-auto-rows: 116px;
+    gap: 14px;
+    z-index: 1;
+  }
+
+  .tile {
+    border-radius: 16px;
+    border: 1px solid #2C3444;
+    background: #1A1F2B;
+    position: relative;
+    overflow: hidden;
+  }
+  /* The wash lives in its own layer so a reject tile can be blurred without
+     taking its badge down with it — a smeared tick reads as a rendering fault. */
+  .tile > .wash {
+    position: absolute;
+    inset: -6px;
+  }
+  /* Stand-in imagery: soft abstract washes, so nothing here pretends to be a
+     real photograph or a real screenshot of the app. */
+  .t1 .wash { background: linear-gradient(150deg, #3b5a86 0%, #24405f 100%); }
+  .t2 .wash { background: linear-gradient(150deg, #7a5d86 0%, #46345c 100%); }
+  .t3 .wash { background: linear-gradient(150deg, #2f6f63 0%, #1f4a46 100%); }
+  .t4 .wash { background: linear-gradient(150deg, #86643b 0%, #5c4426 100%); }
+  .t5 .wash { background: linear-gradient(150deg, #3d5f86 0%, #23364f 100%); }
+  .t6 .wash { background: linear-gradient(150deg, #6b3f4f 0%, #432833 100%); }
+
+  /* A couple of tiles read as rejects: dimmed and softened, the way a blurry
+     or duplicate frame looks once it has been picked out. */
+  .swept .wash { opacity: 0.42; filter: blur(5px); }
+  .swept { border-color: #232a38; }
+
+  .mark {
+    position: absolute;
+    right: 9px;
+    bottom: 9px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0E1116;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+  }
+  .keep { background: #2ECC71; }
+  .sweep { background: #FF4D4D; }
+
+  /* Softens the join between the copy and the contact sheet. Spans the whole
+     canvas rather than a slab of it — a gradient with an edge is just an edge. */
+  .fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      #0E1116 0%,
+      rgba(14,17,22,0.92) 30%,
+      rgba(14,17,22,0.45) 48%,
+      rgba(14,17,22,0) 66%
+    );
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+  <div class="sheet">
+    <div class="tile t1"><div class="wash"></div><div class="mark keep">&#10003;</div></div>
+    <div class="tile t2 swept"><div class="wash"></div></div>
+    <div class="tile t3"><div class="wash"></div><div class="mark keep">&#10003;</div></div>
+    <div class="tile t4 swept"><div class="wash"></div><div class="mark sweep">&times;</div></div>
+    <div class="tile t5"><div class="wash"></div><div class="mark keep">&#10003;</div></div>
+    <div class="tile t6 swept"><div class="wash"></div><div class="mark sweep">&times;</div></div>
+  </div>
+
+  <div class="fade"></div>
+
+  <div class="copy">
+    <div class="wordmark">Keep<br><span class="or">or</span> Sweep</div>
+    <div class="rule"></div>
+    <div class="tagline">
+      Clear duplicates, burst shots and blurry photos &mdash; and get your
+      storage back.
+    </div>
+    <div class="chips">
+      <div class="chip">On your phone</div>
+      <div class="chip">No upload</div>
+      <div class="chip">No ads</div>
+    </div>
+  </div>
+
+</body>
+</html>
